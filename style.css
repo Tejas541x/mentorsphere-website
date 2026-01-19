@@ -1,0 +1,178 @@
+/* --- RESET & BASICS --- */
+:root {
+    --bg-color: #0a0e17; /* Deep Navy/Black */
+    --text-color: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --primary-glow: #00d2ff; /* Cyan */
+    --secondary-glow: #9200ff; /* Purple */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden; /* Prevents horizontal scrollbar */
+}
+
+/* --- ANIMATED BACKGROUND BLOBS --- */
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: float 10s infinite alternate;
+}
+
+.blob-1 { width: 400px; height: 400px; background: var(--secondary-glow); top: -50px; left: -50px; }
+.blob-2 { width: 500px; height: 500px; background: var(--primary-glow); bottom: 0; right: -100px; animation-delay: 2s;}
+.blob-3 { width: 300px; height: 300px; background: #ff0055; top: 40%; left: 30%; animation-delay: 4s; opacity: 0.4;}
+
+@keyframes float {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(30px, 50px); }
+}
+
+/* --- GLASSMORPHISM UTILITY --- */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* --- FLOATING NAV --- */
+.glass-nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 800px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    z-index: 1000;
+}
+
+.logo { font-weight: 700; font-size: 1.2rem; letter-spacing: 1px; }
+.nav-links { display: flex; list-style: none; gap: 30px; }
+.nav-links a { text-decoration: none; color: white; opacity: 0.8; transition: 0.3s; }
+.nav-links a:hover { opacity: 1; text-shadow: 0 0 10px white; }
+.cta-btn { background: white; color: black; padding: 8px 20px; border-radius: 20px; text-decoration: none; font-weight: 600; }
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-card {
+    padding: 60px 40px;
+    max-width: 700px;
+}
+
+h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+.gradient-text {
+    background: linear-gradient(90deg, #00d2ff, #9200ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+p { font-size: 1.1rem; opacity: 0.8; margin-bottom: 30px; }
+
+.primary-btn {
+    padding: 15px 40px;
+    background: linear-gradient(90deg, #00d2ff, #9200ff);
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.primary-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(0, 210, 255, 0.5); }
+
+/* --- FEATURES GRID --- */
+.features { padding: 100px 20px; text-align: center; }
+.section-title { font-size: 2.5rem; margin-bottom: 50px; }
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.feature-card { padding: 30px; text-align: left; transition: transform 0.3s; }
+
+/* --- INFINITE SCROLL TESTIMONIALS --- */
+.testimonials { padding: 100px 0; overflow: hidden; }
+.slider {
+    position: relative;
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+.slider::before, .slider::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 100%;
+    z-index: 2;
+}
+.slider::before { left: 0; background: linear-gradient(to right, var(--bg-color), transparent); }
+.slider::after { right: 0; background: linear-gradient(to left, var(--bg-color), transparent); }
+
+.slide-track {
+    display: flex;
+    width: calc(350px * 8); /* Card Width (300) + Gap (50) * Total Cards (8) */
+    animation: scroll 30s linear infinite;
+}
+.slide-track:hover { animation-play-state: paused; }
+
+.testimonial-card {
+    width: 300px;
+    height: 180px;
+    margin: 0 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    flex-shrink: 0; /* Prevents cards from squishing */
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-350px * 4)); } /* Move by width of original set */
+}
+
+/* --- MOBILE RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    h1 { font-size: 2.5rem; }
+    .nav-links { display: none; } /* Simple hide for mobile, normally you'd add a hamburger menu */
+    .glass-nav { justify-content: center; }
+}
